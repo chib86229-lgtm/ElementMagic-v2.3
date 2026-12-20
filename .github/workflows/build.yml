@@ -28,7 +28,14 @@ jobs:
 
       - name: Build
         working-directory: ${{ steps.find.outputs.dir }}
-        run: gradle build --stacktrace
+        shell: bash
+        run: |
+          set +e
+          gradle build --console=plain 2>&1 | tee build.log
+          code=${PIPESTATUS[0]}
+          echo "=================== TÓM TẮT LỖI (copy phần này) ==================="
+          grep -nE "error:|warning: \[|What went wrong|Could not|FAILED" -A3 build.log | head -80
+          exit $code
 
       - uses: actions/upload-artifact@v4
         with:
