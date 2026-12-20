@@ -18,7 +18,7 @@ public enum Element {
 	public final int color;
 	public final MagicRarity rarity;
 	public final int skillCount;
-	private Set<Element> beats = EnumSet.noneOf(Element.class);
+	private Set<Element> beats = Set.of();
 
 	static {
 		LUA.beats = EnumSet.of(CAY, BANG);
